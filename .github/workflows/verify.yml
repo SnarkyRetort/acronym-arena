@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      # The challenge-creation concurrency tests start a disposable local redis-server.
+      - run: sudo apt-get update && sudo apt-get install -y redis-server
       - run: npm install --no-audit --no-fund
       - run: npm run test:types
       - run: npm test
